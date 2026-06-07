@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradBay - Login</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Login</h2>
+    <form id="loginForm" action="LoginServlet" method="post" autocomplete="off">
+      <input type="hidden" name="redirect" id="redirect" value="">
+      <input type="email" name="email" id="email" placeholder="Email" required autocomplete="off">
+      <input type="password" name="password" id="password" placeholder="Password" required autocomplete="new-password">
+      <button type="submit">Login</button>
+    </form>
+
+    <p><a href="forgot.html">Forgot Password?</a></p>
+    <p>Don’t have an account? <a href="signup.html">Sign Up</a></p>
+  </div>
+
+  <script>
+    // Set redirect value if user clicked Sell or Browse
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("redirect").value = params.get("redirect") || "";
+  </script>
+</body>
+</html>
